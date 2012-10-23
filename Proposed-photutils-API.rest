@@ -15,9 +15,9 @@ aperture of radius 3 pixels::
 
     flux = photutils.aperture_circular(data, xc, yc, 3.)
 
-If `xc` and `yc` are 1-d arrays, `flux` will be a 1-d array. Multiple
+If ``xc`` and ``yc`` are 1-d arrays, ``flux`` will be a 1-d array. Multiple
 objects per aperture can be specified by making the radius parameter a
-2-d array. In this case `flux` will be a 2-d array.
+2-d array. In this case ``flux`` will be a 2-d array.
 
 Calculate the flux and the error on flux given a constant error or error
 array::
@@ -26,3 +26,13 @@ array::
 
 PSF photometry
 --------------
+
+How about something that simply mirrors aperture photometry? Given a 2-d array
+psf kernel:
+
+    flux = photutils.psf_photometry(data, xc, yc, psf=psf, sampling=sampling)
+
+where ``sampling`` is an integer (or even float) telling you the 
+sampling of the kernel relative to the data. For analytic functions, one could
+use the exact same API but have ``psf`` be a function that takes two floats
+``(x, y)`` and returns a float.
