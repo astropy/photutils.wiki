@@ -105,6 +105,13 @@ An alternative that I think I prefer: create methods in ``NDData`` or a derived 
 
 Also, I like your idea of Image.psf_photometry(...), but of course, implementation wise, that's exactly the same as psf_photometry(Image, ...) and it would be super easy to provide both (like numpy methods can also be used as functions, e.g. ``x.mean()`` and ``np.mean(x)``.
 
+**KB:** I like the rule about passing any argument that would initialize, e.g., a ``PSF`` object.
+
+Actually I was proposing that ``psf_photometry(Image, ...)`` would not be allowed. ``psf_photometry`` would only be base-level computation that only knows about array coordinates and arbitrary units. For unit handling and world coordinates, one would use ``Image.psf_photometry(...)`` (and it would call ``psf_photometry`` internally).
+
+I could be convinced to go your way though, if my concerns about uncertainty handling are addressed.
+
+
 Returning ``Table`` versus multiple ``ndarray``
 -----------------------------------------------
 
@@ -137,3 +144,13 @@ or::
     results.write('photometry_table.tbl', format='ipac')
 
 etc.
+
+**KB**: OK I do agree that if you have 6+ parameters, a tuple of ndarray objects gets a bit ridiculous. I'm a little less swayed by the "future new-parameters" thing. Isn't that what stable APIs are for? :)
+
+I actually have used ``Table``, and I do like it a lot. I just don't want to force it on any users, unless there is a really good case for it (e.g., 6+ parameters with metadata.) Writing out the results is nice, but you know the user can always do this with one extra line::
+
+    flux, error, background, chi2 = psf_photometry(...)
+    results = Table({'FLUX': flux, 'ERROR': error, 'BKG': background, 'CHISQ': chi2})
+    results.write('photometry_table.fits')  # fits table
+
+and this allows arbitrary field names in your FITS table.
