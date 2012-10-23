@@ -11,9 +11,18 @@ Aperture photometry
 -------------------
 
 Given a 2-d Numpy array, find the flux around a few positions with an 
-aperture of 3 pixels::
+aperture of radius 3 pixels::
 
     flux = photutils.aperture_circular(data, xc, yc, 3.)
+
+If `xc` and `yc` are 1-d arrays, `flux` will be a 1-d array. Multiple
+objects per aperture can be specified by making the radius parameter a
+2-d array. In this case `flux` will be a 2-d array.
+
+Calculate the flux and the error on flux given a constant error or error
+array::
+
+    flux, fluxerr = photutils.aperture_circular(data, xc, yc, 3., error=error)
 
 PSF photometry
 --------------
