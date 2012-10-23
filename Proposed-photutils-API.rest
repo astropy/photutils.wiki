@@ -103,6 +103,8 @@ An alternative that I think I prefer: create methods in ``NDData`` or a derived 
 
 **TR**: I think that here and for the PSF, we can adopt what we've done in other parts of Astropy (e.g. for units), which is that the default we require for data is ``NDData`` (or ``Image(NDDdata)`` if you prefer) and the default for the PSF is a ``PSF`` object. But you can also pass any argument that would initialize an ``NDData`` or a ``PSF`` object, so that would include 2-d arrays, etc. ``NDData`` makes a lot of sense once you want to start considering doing photometry in world coordinates (which of course we want to do).
 
+Also, I like your idea of Image.psf_photometry(...), but of course, implementation wise, that's exactly the same as psf_photometry(Image, ...) and it would be super easy to provide both (like numpy methods can also be used as functions, e.g. ``x.mean()`` and ``np.mean(x)``.
+
 Returning ``Table`` versus multiple ``ndarray``
 -----------------------------------------------
 
