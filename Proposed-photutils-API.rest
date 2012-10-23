@@ -3,9 +3,39 @@ Proposed photutils API
 
 Source detection
 ----------------
+It is about 3 lines of code to implement this function::
+
+    # data is already background-subtracted. 
+    object_slices, labeled_array = detect_objects(data, threshold, mask=mask)
+    
+    object_slices  # list of slices corresponding to minimum parallelpiped containing the object
+    labeled_array  # 2-d array, same shape as data. Each pixel is an int corresponding to the object
+                   # it is a member of (or 0 if not an object)
+
+From there you use a function that loops over object slices and uses labeled_array to estimate all kinds
+of parameters of each object.
+
+Obviously, this doesn't do any deblending or convolution to enhance source extraction.
+
 
 Region masking
 --------------
+
+If we directly translate the existing ``Aperture`` API, it will look something like this::
+
+    from photutils.regions import CircularAperture, CircularAnnulus, EllipticalAperture, EllipticalAnnulus
+    circ = Circular(3.)
+    circ.extent()  # extent relative to center: (-3., 3., -3, 3.)
+    circ.area()  # area of region: pi*3.**2
+
+    # Return a 2-d float array of shape (ny, nx) indicating the fraction of each pixel enclosed
+    # by the region. The available choices for "method" depend on the specific Region class.
+    circ.encloses(xmin, xmax, ymin, ymax, nx, ny, method='center')
+
+All region classes will derive from an abstract base class ``Region`` to guarantee that they implement the above methods.
+
+**KB:** The ``encloses`` method API seems a bit clunky with its 6 parameters, but I'm not sure how to improve it. Basically ``(xmin, xmax, ymin, ymax, nx, ny)`` specify the coordinates of the pixel grid we're interested in, relative to the region center. If we limit ourselves to array coordinates, we could eliminate 2 parameters (nx, ny could be determined from xmax, xmin and ymax, ymin). Example use cases for grids with coordinates where ``dx != dy``? (I'm sure there are some, but I can't think of any.)
+
 
 Aperture photometry
 -------------------
@@ -43,7 +73,7 @@ So users might do something like::
     psf = PSF.load('spitzer_irac_3.6.fits')
     flux = photutils.psf_photometry(data, xc, yc, psf)
 
-**KB:** I'm cautiously on board with a PSF class. The unification of analytical and numerical PSFs is very appealing. However, I say "cautiously" because I am always hesitant to force users to learn how to manipulate a new class unless it is really necessary. A compromise might be to allow ``psf`` to be any one of
+**KB:** I'm on board with a PSF class. The unification of analytical and numerical PSFs is very appealing. However, I say "cautiously" because I am always hesitant to force users to learn how to manipulate a new class unless it is really necessary. A compromise might be to allow ``psf`` to be any one of
 
 * A ``PSF`` (or derived class) object
 * A 2-d array
@@ -70,8 +100,7 @@ An alternative that I think I prefer: create methods in ``NDData`` or a derived 
     results['flux']  # the flux
     results['chi2']  # chi2 of the fit
 
-... and similarly for ``aperture_photometry``. The advantage here is that the ``psf_photometry`` method inside ``im`` could do things like checking itself for the type of uncertainty, and taking care of things like units and even WCS stuff, before calling the ``photutils`` functions. I like the encapsulation of this: everything specific to the ``Image`` object is handled by that object, using ``self``. The ``photutils`` functions don't have to go probing into the details of the ``Image`` object they are handed.
-
+... and similarly for ``aperture_photometry``. The advantage here is that the ``psf_photometry`` method inside ``im`` could do things like checking itself for the type of uncertainty, and taking care of things like units and even WCS stuff, before calling the ``photutils`` functions. I like the encapsulation of this: everything specific to the ``Image`` object is handled by that object, using ``self``. The ``photutils`` functions don't have to go probing into the details of the ``Image`` object they are handed. For example, coordinate transformations: If one gives coordinates in (RA, Dec), photutils doesn't have to worry about coordinate transformations, or even asking the ``Image`` object for its transformation. The image object will take care of transformations itself before passing the array coordinates to photutils functions.
 
 Returning ``Table`` versus multiple ``ndarray``
 -----------------------------------------------
