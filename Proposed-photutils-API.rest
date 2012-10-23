@@ -35,3 +35,19 @@ How about something that simply mirrors aperture photometry?::
   (or even float) telling you the sampling of the kernel relative to the data.
 * For analytic PSFs, ``psf`` be a function that takes two floats ``(dx, dy)``
   and returns a float.
+
+TR: I think that PSFs should be stored in classes inheriting from an abstract base class ``PSF``, because that way we can create parameterized analytical PSFs, numerical PSFs that can smartly read from files, and also any other kind of PSF we haven't thought of initially. For example, Spitzer used P**R**Fs, which are **not** oversampled PSFs, but lookup tables - for example, to extract a PSF for a particular offset, if the oversampling is a factor of 5, you would do ``psf = prf[1::5,1::5]``, i.e. read every 5 elements. It might be nice to support this kind of PSF definition too, hence why using a ``PSF`` class would make more sense (and can hide these kinds of details). Then the ``sampling`` becomes an argument of the ``PSF``, rather than the photometry function - that is, the photometry function just asks the PSF for a rasterized PSF on the same grid as the data for a given offset, and the PSF class returns it.
+
+So users might do something like::
+
+    psf = PSF.load('spitzer_irac_3.6.fits')
+    flux = photutils.psf_photometry(data, xc, yc, psf)
+
+A couple of other points - the input data should probably be an ``NDData`` by default (though arrays could be accepted), and the result should probably be returned as a Table object:
+
+    results = photutils.psf_photometry(...)
+    results['flux']  # the flux
+    results['chi2']  # chi2 of the fit
+    results['background']  # estimated background
+
+etc. which allows any number of fit parameters to be returned.
