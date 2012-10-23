@@ -101,6 +101,8 @@ An alternative that I think I prefer: create methods in ``NDData`` or a derived 
 
 ... and similarly for ``aperture_photometry``. The advantage here is that the ``psf_photometry`` method inside ``im`` could do things like checking itself for the type of uncertainty, and taking care of things like units and even WCS stuff, before calling the ``photutils`` functions. I like the encapsulation of this: everything specific to the ``Image`` object is handled by that object, using ``self``. The ``photutils`` functions don't have to go probing into the details of the ``Image`` object they are handed. For example, coordinate transformations: If one gives coordinates in (RA, Dec), photutils doesn't have to worry about coordinate transformations, or even asking the ``Image`` object for its transformation. The image object will take care of transformations itself before passing the array coordinates to photutils functions.
 
+**TR**: I think that here and for the PSF, we can adopt what we've done in other parts of Astropy (e.g. for units), which is that the default we require for data is ``NDData`` (or ``Image(NDDdata)`` if you prefer) and the default for the PSF is a ``PSF`` object. But you can also pass any argument that would initialize an ``NDData`` or a ``PSF`` object, so that would include 2-d arrays, etc. ``NDData`` makes a lot of sense once you want to start considering doing photometry in world coordinates (which of course we want to do).
+
 Returning ``Table`` versus multiple ``ndarray``
 -----------------------------------------------
 
