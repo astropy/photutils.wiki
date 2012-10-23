@@ -114,3 +114,22 @@ Returning ``Table`` versus multiple ``ndarray``
 etc. which allows any number of fit parameters to be returned.
 
 **KB:** What if a user prefers to use 'Flux' or 'bkg' (or any other name)?  I'm hesitant to force certain field names on a user. Also, is this actually more flexible than returning a tuple of ``ndarrays``? For a tuple, the calling code needs to know how many ``ndarrays`` are returned. Here, it needs to know what fields are available in ``results`` (and what their names are). Seems pretty similar to me, but with the added complexity of a new API to learn (``Table``). I think the situation would be different if ``Table`` was a standard in the way that ``ndarray`` is, but we're not there yet... And if there was a standard for field names like 'flux', 'chi2', 'background', but we're not there yet. I know ``Table`` is meant to be an integral component of astropy, but consider a new user who knows how to use ``ndarray`` but just installed photutils: if that were me, I would balk at being handed back an unfamiliar object with no apparent gain over simple ``ndarrays`` that I am already familiar with.
+
+**TR**: briefly, two points:
+
+* ``Table`` is just a fancy structured array with meta-data, so users familiar with structured arrays (which is just numpy) can use ``Table`` easily.
+
+* Using a table or structured array allows you to output a lot of information about the photometry (think of DAOphot tables). You don't want to have to do::
+
+    flux, error, background, chi2, flags, etc = psf_photometry(...)
+
+because (a) it's clunky, and (b) if in future we want to make psf_photometry output a new parameter, we break people's scripts. From my experience, users who start to use table classes (e.g. in ATpy) really like them, so I think this would be very user friendly. It also means you can do:
+
+    results = psf_photometry(...)
+    results.write('photometry_table.fits')  # fits table
+
+or
+
+    results.write('photometry_table.tbl', format='ipac')
+
+etc.
