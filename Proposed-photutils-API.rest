@@ -27,12 +27,11 @@ array::
 PSF photometry
 --------------
 
-How about something that simply mirrors aperture photometry? Given a 2-d array
-psf kernel:
+How about something that simply mirrors aperture photometry?::
 
     flux = photutils.psf_photometry(data, xc, yc, psf=psf, sampling=sampling)
 
-where ``sampling`` is an integer (or even float) telling you the 
-sampling of the kernel relative to the data. For analytic functions, one could
-use the exact same API but have ``psf`` be a function that takes two floats
-``(x, y)`` and returns a float.
+* For PSF kernels, ``psf`` can be a 2-d array. ``sampling`` is an integer
+  (or even float) telling you the sampling of the kernel relative to the data.
+* For analytic PSFs, ``psf`` be a function that takes two floats ``(dx, dy)``
+  and returns a float.
