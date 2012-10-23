@@ -43,7 +43,7 @@ So users might do something like::
     psf = PSF.load('spitzer_irac_3.6.fits')
     flux = photutils.psf_photometry(data, xc, yc, psf)
 
-A couple of other points - the input data should probably be an ``NDData`` by default (though arrays could be accepted), and the result should probably be returned as a Table object:
+A couple of other points - the input data should probably be an ``NDData`` by default (though arrays could be accepted), and the result should probably be returned as a Table object::
 
     results = photutils.psf_photometry(...)
     results['flux']  # the flux
