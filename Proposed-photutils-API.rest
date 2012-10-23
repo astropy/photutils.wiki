@@ -3,10 +3,9 @@ Proposed photutils API
 
 Source detection
 ----------------
-It is about 3 lines of code to implement this function::
+Initial detection of objects::
 
-    # data is already background-subtracted. 
-    object_slices, labeled_array = detect_objects(data, threshold, mask=mask)
+    object_slices, labeled_array = detect_objects(data, threshold, mask=mask)  # data is background-subtracted.
     
     object_slices  # list of slices corresponding to minimum parallelpiped containing the object
     labeled_array  # 2-d array, same shape as data. Each pixel is an int corresponding to the object
@@ -15,7 +14,7 @@ It is about 3 lines of code to implement this function::
 From there you use a function that loops over object slices and uses labeled_array to estimate all kinds
 of parameters of each object.
 
-Obviously, this doesn't do any deblending or convolution to enhance source extraction.
+It is about 3 lines of code to implement this function using ``scipy.ndimage.measurements``. However, it would be very simplistic - no source deblending and no convolution to enhance source extraction. For that sort of thing I think we would want a C extension. But do we want a function like this, regardless?
 
 
 Region masking
