@@ -4,6 +4,9 @@ Proposed photutils API
 Source detection
 ----------------
 
+Region masking
+--------------
+
 Aperture photometry
 -------------------
 
