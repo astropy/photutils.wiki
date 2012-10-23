@@ -154,3 +154,5 @@ I actually have used ``Table``, and I do like it a lot. I just don't want to for
     results.write('photometry_table.fits')  # fits table
 
 and this allows arbitrary field names in your FITS table.
+
+**DS**: I'm definitely in favor of returning a Table or an object derived from it. There are so many potential items that can be returned (see: SExtractor) that collecting these into a Table makes sense.
