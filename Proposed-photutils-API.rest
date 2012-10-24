@@ -16,6 +16,8 @@ of parameters of each object.
 
 It is about 3 lines of code to implement this function using ``scipy.ndimage.measurements``. However, it would be very simplistic - no source deblending and no convolution to enhance source extraction. For that sort of thing I think we would want a C extension. But do we want a function like this, regardless?
 
+**DS:** What exactly are the slices?
+For PSF-fitting it will also be necessary to group objects that have to be fit simultaneously.
 
 Region masking
 --------------
