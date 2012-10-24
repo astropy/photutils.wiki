@@ -26,6 +26,12 @@ http://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.measurements.f
 
 Definitely agree about making this as general as possible. I am coming from optical/NIR point of view. Can you describe nebulosity in more detail?
 
+**TR:** Here's a picture to describe what I mean by nebulosity in Spitzer data: http://www.spitzer.caltech.edu/uploaded_files/images/0008/4970/ssc2012-02b_Med.jpg
+
+And Herschel: http://sci.esa.int/science-e-media/img/ee/Herschel_Carina_orig.jpg
+
+I picked worst case examples, but there are well defined algorithms to try and extract sources from these kinds of data, so we should have a framework that allows these to be implemented.
+
 Region masking
 --------------
 
