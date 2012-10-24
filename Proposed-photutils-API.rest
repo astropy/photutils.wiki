@@ -171,3 +171,5 @@ I actually have used ``Table``, and I do like it a lot. I just don't want to for
 and this allows arbitrary field names in your FITS table.
 
 **DS**: I'm definitely in favor of returning a Table or an object derived from it. There are so many potential items that can be returned (see: SExtractor) that collecting these into a Table makes sense.
+
+**KB:** Definitely agree for a SExtractor equivalent. But I imagine that a SExtractor equivalent would be built *on top* of these lower level functions. Even if these return arrays, a higher level function running multiple of them can package the arrays up into a ``Table``. In general, what is the threshold for returning a Table instead of ndarrays? You wouldn't return a Table in place of a single ndarray output. But would you do it for any function returning 2 ndarrays?
