@@ -51,6 +51,17 @@ All region classes will derive from an abstract base class ``Region`` to guarant
 
 since I can't think of a use case where the region/mask is then not going to be used on the image after anyway.
 
+**KB:** I like this a lot. If I understand you, ``(x, y)`` are where you want the center of the circle in the pixel coordinates of ``image``. Internally, ``image`` would only be used for its shape. 
+
+However, let's back up a sec and ask whether we want the region objects to contain information about their "centers". Currently a single Region object can be used to represent multiple regions with identical shapes. However, this means that you have to separately carry around information about where the center of each actual region is (e.g., in the form of two ndarrays ``xc`` and ``yc``). Would it be more natural and clearer to have::
+
+    circ1 = Circular(xctr, yctr, 3.)
+    circ2 = Circular(xctr2, yctr2, 3.)
+
+so that each region on the image gets its own Region object? A region would not necessarily have to define a "center" this way: you could do::
+
+    rect = Rectangle(xmin, xmax, ymin, ymax)
+
 Aperture photometry
 -------------------
 
