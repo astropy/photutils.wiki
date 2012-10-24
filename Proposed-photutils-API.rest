@@ -62,6 +62,8 @@ so that each region on the image gets its own Region object? A region would not 
 
     rect = Rectangle(xmin, xmax, ymin, ymax)
 
+**TR** - I need to think about whether it makes sense to carry out the 'center/position/bounds' (and what happens when we want to do many regions - do we need an instance for each?). From a user point of view, I think either would be fine - you could argue that people would say 'we did the photometry with a 3" aperture', and the positions at which the photometry was done is a separate issue. If you have to photometer 100,000 sources, it would be more efficient to not have to create an aperture object for each. But as I said, I'm undecided. Let's think about it.
+
 Aperture photometry
 -------------------
 
