@@ -19,6 +19,8 @@ It is about 3 lines of code to implement this function using ``scipy.ndimage.mea
 **DS:** What exactly are the slices?
 For PSF-fitting it will also be necessary to group objects that have to be fit simultaneously.
 
+**TR** the proposed API may be simple enough for optical data with no nebulosity, but as soon as you add nebulosity (e.g. Spitzer data) things become a lot more complex. It would be nice to provide a framework that can be extended by users for different kinds of source detection algorithms.
+
 Region masking
 --------------
 
