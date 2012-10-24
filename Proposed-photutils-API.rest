@@ -21,6 +21,11 @@ For PSF-fitting it will also be necessary to group objects that have to be fit s
 
 **TR** the proposed API may be simple enough for optical data with no nebulosity, but as soon as you add nebulosity (e.g. Spitzer data) things become a lot more complex. It would be nice to provide a framework that can be extended by users for different kinds of source detection algorithms.
 
+**KB:** Slices are basically objects representing the ``(xmin, xmax, ymin, ymax)`` of the object in array coordinates. (You could get this information from the ``labeled_array``, which is exactly what the scipy functions do underneath.) Having the slice allows you to use the small subset of the image you know contains all the object's pixels, instead of having to search the whole image looking for member pixels.
+http://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.measurements.find_objects.html#scipy.ndimage.measurements.find_objects
+
+Definitely agree about making this as general as possible. I am coming from optical/NIR point of view. Can you describe nebulosity in more detail?
+
 Region masking
 --------------
 
