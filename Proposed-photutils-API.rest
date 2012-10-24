@@ -39,6 +39,12 @@ All region classes will derive from an abstract base class ``Region`` to guarant
 
 **KB:** The ``encloses`` method API seems a bit clunky with its 6 parameters, but I'm not sure how to improve it. Basically ``(xmin, xmax, ymin, ymax, nx, ny)`` specify the coordinates of the pixel grid we're interested in, relative to the region center. If we limit ourselves to array coordinates, we could eliminate 2 parameters (nx, ny could be determined from xmax, xmin and ymax, ymin). Example use cases for grids with coordinates where ``dx != dy``? (I'm sure there are some, but I can't think of any.)
 
+**TR:** What about::
+
+    image = ... # read in some image as a 2-d numpy array
+    mask = circ.encloses(image, x, y, method='center')  # x, y pixel coordinates
+
+since I can't think of a use case where the region/mask is then not going to be used on the image after anyway.
 
 Aperture photometry
 -------------------
