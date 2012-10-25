@@ -76,6 +76,12 @@ so that each region on the image gets its own Region object? A region would not 
 
 When you're thinking about apertures, saying 'a 3" aperture' makes sense and naturally sounds position dependent. But if they're called 'regions', I personally think of various regions on an image (e.g., ds9 region files) in which each region has its own center. However, this is all based on what "sounds" most natural. What are other use cases for regions outside aperture photometry?
 
+**TR** example application of pure regions:
+
+* https://github.com/astropy/photutils/issues/8 -> user wants weights of pixels to do their own arithmetic
+
+* if you want to extract a spectrum from a spectral cube, you might want to extract it for a region (and then collapse along the spatial direction)
+
 Aperture photometry
 -------------------
 
