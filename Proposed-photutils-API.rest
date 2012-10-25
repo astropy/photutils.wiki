@@ -34,6 +34,8 @@ I picked worst case examples, but there are well defined algorithms to try and e
 
 **KB:** So I guess it is not good enough to fit a variable background on these sorts of images? E.g., SExtractor does not work on them?  Can you summarize the general outline of such algorithms, or an example API?
 
+**DS:** Following an idea implemented in Herschel software: We could have an abstract ``ObjectSlice`` class with specialized RectangleSlice and PolygonSlice. For extended emission a user will want to be able to apply a particular PolygonSlice to maps taken at different wavelengths that have different WCS grids. (Here again is my bias towards working with objects at a higher level than ndarrays.)
+
 Region masking
 --------------
 
@@ -82,6 +84,10 @@ When you're thinking about apertures, saying 'a 3" aperture' makes sense and nat
 
 * if you want to extract a spectrum from a spectral cube, you might want to extract it for a region (and then collapse along the spatial direction)
 
+**DS:** I agree with KB that I think of ``Region`` as having a specific center, while an ``Aperture`` that is circular has a radius, optionally an inner and outer sky annulus, but no center...so it can be applied over and over on different parts of an image.
+
+I also like the second suggestion for circ.encloses.
+
 Aperture photometry
 -------------------
 
@@ -128,6 +134,7 @@ Internally, the 2-d array and callable would be converted to ``PSF`` objects rig
 
 I agree that psf should be a positional, not optional argument (as I had it).
 
+**DS:** This suggestion brings to mind the "units" discussion about whether to allow simple strings or to require Units objects for everything. Or numpy.dtype taking a string or a dtype object. My preference would be to make "simple" classes deriving from the abstract ``PSF`` class for the simple cases...but I suppose it's okay to allow passing in the array or the callable. 
 
 Accepting ``NDData`` versus multiple ``numpy.ndarray``
 ------------------------------------------------------
@@ -157,6 +164,7 @@ Actually I was proposing that ``psf_photometry(Image, ...)`` would not be allowe
 
 I could be convinced to go your way though, if my concerns about uncertainty handling are addressed.
 
+**DS:** Aren't the two of you agreeing at this point? I feel like I am missing something.
 
 Returning ``Table`` versus multiple ``ndarray``
 -----------------------------------------------
