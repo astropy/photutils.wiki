@@ -32,6 +32,8 @@ And Herschel: http://sci.esa.int/science-e-media/img/ee/Herschel_Carina_orig.jpg
 
 I picked worst case examples, but there are well defined algorithms to try and extract sources from these kinds of data, so we should have a framework that allows these to be implemented.
 
+**KB:** So I guess it is not good enough to fit a variable background on these sorts of images? E.g., SExtractor does not work on them?  Can you summarize the general outline of such algorithms, or an example API?
+
 Region masking
 --------------
 
@@ -69,6 +71,10 @@ so that each region on the image gets its own Region object? A region would not 
     rect = Rectangle(xmin, xmax, ymin, ymax)
 
 **TR** - I need to think about whether it makes sense to carry out the 'center/position/bounds' (and what happens when we want to do many regions - do we need an instance for each?). From a user point of view, I think either would be fine - you could argue that people would say 'we did the photometry with a 3" aperture', and the positions at which the photometry was done is a separate issue. If you have to photometer 100,000 sources, it would be more efficient to not have to create an aperture object for each. But as I said, I'm undecided. Let's think about it.
+
+**KB:** As you know, having to create an aperture object for every single source was a motivation for the current design. But now I'm wondering if it is really a limiting factor.
+
+When you're thinking about apertures, saying 'a 3" aperture' makes sense and naturally sounds position dependent. But if they're called 'regions', I personally think of various regions on an image (e.g., ds9 region files) in which each region has its own center. However, this is all based on what "sounds" most natural. What are other use cases for regions outside aperture photometry?
 
 Aperture photometry
 -------------------
