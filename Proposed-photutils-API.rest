@@ -36,7 +36,7 @@ I picked worst case examples, but there are well defined algorithms to try and e
 
 **DS:** Following an idea implemented in Herschel software: We could have an abstract ``ObjectSlice`` class with specialized RectangleSlice and PolygonSlice. For extended emission a user will want to be able to apply a particular PolygonSlice to maps taken at different wavelengths that have different WCS grids. (Here again is my bias towards working with objects at a higher level than ndarrays.)
 
-**KB:** I'm a little confused by this. the `object_slices` in the example are built-in python `slice` objects for indexing lists, arrays, etc.
+**KB:** I'm a little confused by this. the ``object_slices`` in the example are built-in python ``slice`` objects for indexing lists, arrays, etc.
 
 Region masking
 --------------
