@@ -138,11 +138,11 @@ I agree that psf should be a positional, not optional argument (as I had it).
 
 **DS:** This suggestion brings to mind the "units" discussion about whether to allow simple strings or to require Units objects for everything. Or numpy.dtype taking a string or a dtype object. My preference would be to make "simple" classes deriving from the abstract ``PSF`` class for the simple cases...but I suppose it's okay to allow passing in the array or the callable. 
 
-**KB:** Sounds like TR agrees about using simple classes derived from a base ``PSF`` class. ``PSF`` could have a class method ``__init__`` that returns a derived class depending on the input. So that you could do:
+**KB:** Sounds like TR agrees about using simple classes derived from a base ``PSF`` class. ``PSF`` could have a class method ``__init__`` that returns a derived class depending on the input. So that you could do::
 
-    psf = PSF(np.array([[0,1,0], [1,1,1], [0,1,0]])  # psf is a ArrayPSF (or whatever name)
-    psf = PSF(myfunction)                            # psf is a AnalyticalPSF
-    psf = PSF(SpitzerPSF(...))                       # psf is the same as the input
+    psf = PSF(np.array([ [0, 1, 0], [1, 1, 1], [0, 1, 0] ])  # psf is a ArrayPSF (or whatever name)
+    psf = PSF(myfunction)                                  # psf is a AnalyticalPSF
+    psf = PSF(SpitzerPSF(...))                             # psf is the same as the input
 
 
 Accepting ``NDData`` versus multiple ``numpy.ndarray``
