@@ -38,6 +38,8 @@ I picked worst case examples, but there are well defined algorithms to try and e
 
 **KB:** I'm a little confused by your comment here. The ``object_slices`` in the example are built-in python ``slice`` objects for indexing lists, arrays, etc.
 
+**DS:** Ah, *those* slices. I'm thrown by the word "parallel_piped" in the API box. Don't we just mean "rectangle"? Do we assume 2-D images only, or a 3-D cube, in which case the slice will have three dimensions?
+
 Region masking
 --------------
 
