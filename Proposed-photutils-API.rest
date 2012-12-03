@@ -1,6 +1,8 @@
 Proposed photutils API
 ======================
 
+**NOTE**: the actual proposed public API is at https://github.com/astrofrog/astropy-api/pull/2
+
 Source detection
 ----------------
 Initial detection of objects::
