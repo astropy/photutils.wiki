@@ -40,6 +40,8 @@ I picked worst case examples, but there are well defined algorithms to try and e
 
 **DS:** Ah, *those* slices. I'm thrown by the word "parallel_piped" in the API box. Don't we just mean "rectangle"? Do we assume 2-D images only, or a 3-D cube, in which case the slice will have three dimensions?
 
+**DS:** I propose to add examples to the API to make the meaning of "slices" clearer.
+
 Region masking
 --------------
 
