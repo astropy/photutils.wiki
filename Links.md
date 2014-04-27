@@ -1,10 +1,22 @@
-This is a link collection to photutils-related codes, papers, ...
+This is a link collection to photutils-related documents, discussions, codes, papers, ... we'll use it to plan the photutils work for summer 2014.
 
-# Other codes
+# Documents
 
-* https://github.com/kbarbary/sep : Kyle Barbary (@kbarbary)
+* Brigitta Sipőcz - Accepted GSoC 2014 proposal
+  [link](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2014/bsipocz/5629499534213120)
+  "Astropy: Enhancing the photutils package functionality"
+* Axel Donath - GSoC 2013
+  [blog](http://adonath.github.io/)
+  TODO: link to GSOC proposal on Melange?
 
-  C library for Source Extraction and Photometry.
+# Discussion
+
+* https://github.com/astropy/photutils/wiki/Proposed-photutils-API
+* https://github.com/astrofrog/astropy-api/pull/2
+
+
+# Codes
+
 * `findobj`: [code](https://github.com/larrybradley/findobj/), [docs](http://findobj.readthedocs.org/en/latest/findobj/index.html) : Larry Bradley (@larrybradley)
 
   A package to identify stars and estimate source morphological parameters in an astronomical image.
@@ -23,12 +35,8 @@ This is a link collection to photutils-related codes, papers, ...
   [code](https://github.com/astrofrog/python-reprojection)
 
   Python-based Astronomical image reprojection
+* https://github.com/kbarbary/sep : Kyle Barbary (@kbarbary)
+
+  C library for Source Extraction and Photometry.
 * https://github.com/radio-astro-tools/spectral-cube
 * https://github.com/durga2112/imagecube
-
-# Discussion
-
-* https://github.com/astropy/photutils/wiki/Proposed-photutils-API
-* https://github.com/astrofrog/astropy-api/pull/2
-
-# Documents
