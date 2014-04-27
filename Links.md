@@ -20,6 +20,8 @@ This is a link collection to photutils-related documents, discussions, codes, pa
 * `findobj`: [code](https://github.com/larrybradley/findobj/), [docs](http://findobj.readthedocs.org/en/latest/findobj/index.html) : Larry Bradley (@larrybradley)
 
   A package to identify stars and estimate source morphological parameters in an astronomical image.
+
+  Planned to be integrated into photutils ... discussion [here](https://github.com/astropy/photutils/issues/38).
 * http://scikit-image.org/ [code](https://github.com/scikit-image/scikit-image), [docs](http://scikit-image.org/docs/dev/)
 
   Image processing in Python.
