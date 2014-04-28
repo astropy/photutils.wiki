@@ -12,13 +12,13 @@ This is a link collection to photutils-related documents, discussions, codes, pa
   and several new parts are in progress (e.g. generalised WCS, ccdproc)
   We probably should re-discuss the `astropy.photometry` API and have an updated API proposal
   before Brigitta starts her GSoC.
-* Brigitta Sipőcz - Accepted GSoC 2014 proposal
-  [link](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2014/bsipocz/5629499534213120)
+* Brigitta Sipőcz - Accepted GSoC 2014
+  [proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2014/bsipocz/5629499534213120), [blog](http://astrogsoc14.blogspot.co.uk/)
   "Astropy: Enhancing the photutils package functionality"
 * Axel Donath - GSoC 2013
   [blog](http://adonath.github.io/)
   TODO: link to GSOC proposal on Melange?
-
+* Generalized WCS API [proposal](https://github.com/astropy/astropy-api/pull/10).
 
 # Codes
 
@@ -29,7 +29,7 @@ This is a link collection to photutils-related documents, discussions, codes, pa
   Planned to be integrated into photutils ... discussion [here](https://github.com/astropy/photutils/issues/38).
 * `astropy.ccdproc` [code](https://github.com/astropy/ccdproc), [docs](http://ccdproc.readthedocs.org/en/latest/ccdproc/index.html), API proposal (not merged) [ccdproc_api.py](https://github.com/crawfordsm/astropy-api/blob/ccdproc/ccdproc_api.py) and [discussion](https://github.com/astropy/astropy-api/pull/8).
 
-* http://scikit-image.org/ [code](https://github.com/scikit-image/scikit-image), [docs](http://scikit-image.org/docs/dev/)
+* Scikit-image [webpage](http://scikit-image.org/), [code](https://github.com/scikit-image/scikit-image), [docs](http://scikit-image.org/docs/dev/)
 
   Image processing in Python.
   Should we use it as a dependency in photutils?
@@ -48,4 +48,9 @@ This is a link collection to photutils-related documents, discussions, codes, pa
 
   C library for Source Extraction and Photometry.
 * https://github.com/radio-astro-tools/spectral-cube
+
+  "This package aims to facilitate the reading, writing, manipulation, and analysis of spectral data cubes."
+  Is photometry for spectral data cubes in scope or out of scope for photutils?
 * https://github.com/durga2112/imagecube
+
+  An independent Astropy affiliated package? maintained?
