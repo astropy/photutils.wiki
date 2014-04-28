@@ -18,7 +18,7 @@ This is a link collection to photutils-related documents, discussions, codes, pa
 * Axel Donath - GSoC 2013
   [blog](http://adonath.github.io/)
   TODO: link to GSOC proposal on Melange?
-* Generalized WCS API [proposal](https://github.com/astropy/astropy-api/pull/10).
+* Generalized WCS API [proposal](https://github.com/astropy/astropy-api/pull/10), [code](https://github.com/nden/code-experiments/tree/master/generalized_wcs_api) by Nadia Dencheva (@nden).
 
 # Relevant codes
 
