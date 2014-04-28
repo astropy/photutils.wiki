@@ -20,7 +20,9 @@ This is a link collection to photutils-related documents, discussions, codes, pa
   TODO: link to GSOC proposal on Melange?
 * Generalized WCS API [proposal](https://github.com/astropy/astropy-api/pull/10).
 
-# Codes
+# Relevant codes
+
+The following codes are relevant for photutils (the future `astropy.photometry`).
 
 * `findobj`: [code](https://github.com/larrybradley/findobj/), [docs](http://findobj.readthedocs.org/en/latest/findobj/index.html) : Larry Bradley (@larrybradley)
 
@@ -34,6 +36,11 @@ This is a link collection to photutils-related documents, discussions, codes, pa
   Image processing in Python.
   Should we use it as a dependency in photutils?
   E.g. `findobj.moments` is basically a copy of scikit-image code (see [here](https://github.com/larrybradley/findobj/blob/master/findobj/utils/moments.pyx#L6)) and many image analysis and measurement methods are available in scikit-image, e.g. [blob detection](https://github.com/vighneshbirodkar/scikit-image/blob/blob_example/doc/examples/plot_blob.py).
+
+# Less relevant codes
+
+The following codes contain related functionality, but are not directly relevant for photutils API or implementation.
+
 * `montage-wrapper` : Tom Robitaille (@astrofrog)
   [webpage](http://www.astropy.org/montage-wrapper/)
   [docs](http://montage-wrapper.readthedocs.org/en/latest/)
@@ -44,9 +51,6 @@ This is a link collection to photutils-related documents, discussions, codes, pa
   [code](https://github.com/astrofrog/python-reprojection)
 
   Python-based Astronomical image reprojection
-* https://github.com/kbarbary/sep : Kyle Barbary (@kbarbary)
-
-  C library for Source Extraction and Photometry.
 * https://github.com/radio-astro-tools/spectral-cube
 
   "This package aims to facilitate the reading, writing, manipulation, and analysis of spectral data cubes."
@@ -54,3 +58,7 @@ This is a link collection to photutils-related documents, discussions, codes, pa
 * https://github.com/durga2112/imagecube
 
   An independent Astropy affiliated package? maintained?
+* C library for Source Extraction and Photometry [code and docs](https://github.com/kbarbary/sep) : Kyle Barbary (@kbarbary)
+
+  A re-implementation of SExtractor background estimation and detection.
+  [GPL3 license](https://github.com/kbarbary/sep#license), so can't be used by Astropy / photutils.
