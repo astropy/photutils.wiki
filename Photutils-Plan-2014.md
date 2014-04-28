@@ -2,7 +2,20 @@ This is a link collection to photutils-related documents, discussions, codes, pa
 
 # Plan
 
-... to be discussed ... http://doodle.com/9csaybixk5g6vb58i48cv3hk
+We will have a Google Hangout soon: http://doodle.com/9csaybixk5g6vb58i48cv3hk
+
+These are some of the points we should discuss / decide:
+
+* What's the timeline, requirements for `photutils` to become `astropy.photometry`?
+  Should there be `photutils` releases (see [milestones](https://github.com/astropy/photutils/issues/milestones)) so that we can get
+  more people to try it out?
+* Who takes lead on updating the photutils API document?
+  Do we need to look at generalised WCS and ccdproc or are those independent?
+* What's the timeline for including `findobj`?
+  (see [here](https://github.com/astropy/photutils/issues/38))
+* Should we use scikit-image as a dependency for photutils?
+  E.g. `findobj.moments` is basically a copy of scikit-image code (see [here](https://github.com/larrybradley/findobj/blob/master/findobj/utils/moments.pyx#L6)) and many image analysis and measurement methods are available in scikit-image, e.g. [blob detection](https://github.com/vighneshbirodkar/scikit-image/blob/blob_example/doc/examples/plot_blob.py).
+  It would be great to have wrappers for those in photutils that work with world coordinates.
 
 # Documents
 
@@ -38,8 +51,6 @@ The following codes are relevant for photutils (the future `astropy.photometry`)
 * Scikit-image [webpage](http://scikit-image.org/), [code](https://github.com/scikit-image/scikit-image), [docs](http://scikit-image.org/docs/dev/)
 
   Image processing in Python.
-  Should we use it as a dependency in photutils?
-  E.g. `findobj.moments` is basically a copy of scikit-image code (see [here](https://github.com/larrybradley/findobj/blob/master/findobj/utils/moments.pyx#L6)) and many image analysis and measurement methods are available in scikit-image, e.g. [blob detection](https://github.com/vighneshbirodkar/scikit-image/blob/blob_example/doc/examples/plot_blob.py).
 
 # Less relevant codes
 
