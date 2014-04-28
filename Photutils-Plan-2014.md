@@ -1,5 +1,9 @@
 This is a link collection to photutils-related documents, discussions, codes, papers, ... we'll use it to plan the photutils work for summer 2014.
 
+# Plan
+
+... to be discussed ... http://doodle.com/9csaybixk5g6vb58i48cv3hk
+
 # Documents
 
 * Astropy Photometry API proposal:
