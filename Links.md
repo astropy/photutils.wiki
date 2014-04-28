@@ -2,17 +2,22 @@ This is a link collection to photutils-related documents, discussions, codes, pa
 
 # Documents
 
+* Astropy Photometry API proposal:
+  [photometry.py](https://github.com/astrofrog/astropy-api/blob/photometry-api/photometry.py)
+  and associated [discussion](https://github.com/astropy/astropy-api/pull/5).
+  There's more discussion [here](https://github.com/astrofrog/astropy-api/pull/2)
+  and [here](https://github.com/astrofrog/astropy-api/pull/2).
+  
+  This is mostly from 2012 and since then Astropy has come a long way (e.g. quantities, coordinates)
+  and several new parts are in progress (e.g. generalised WCS, ccdproc)
+  We probably should re-discuss the `astropy.photometry` API and have an updated API proposal
+  before Brigitta starts her GSoC.
 * Brigitta Sipőcz - Accepted GSoC 2014 proposal
   [link](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2014/bsipocz/5629499534213120)
   "Astropy: Enhancing the photutils package functionality"
 * Axel Donath - GSoC 2013
   [blog](http://adonath.github.io/)
   TODO: link to GSOC proposal on Melange?
-
-# Discussion
-
-* https://github.com/astropy/photutils/wiki/Proposed-photutils-API
-* https://github.com/astrofrog/astropy-api/pull/2
 
 
 # Codes
@@ -22,11 +27,13 @@ This is a link collection to photutils-related documents, discussions, codes, pa
   A package to identify stars and estimate source morphological parameters in an astronomical image.
 
   Planned to be integrated into photutils ... discussion [here](https://github.com/astropy/photutils/issues/38).
+* `astropy.ccdproc` [code](https://github.com/astropy/ccdproc), [docs](http://ccdproc.readthedocs.org/en/latest/ccdproc/index.html), API proposal (not merged) [ccdproc_api.py](https://github.com/crawfordsm/astropy-api/blob/ccdproc/ccdproc_api.py) and [discussion](https://github.com/astropy/astropy-api/pull/8).
+
 * http://scikit-image.org/ [code](https://github.com/scikit-image/scikit-image), [docs](http://scikit-image.org/docs/dev/)
 
   Image processing in Python.
-* `astropy.ccdproc` [code](https://github.com/astropy/ccdproc), [docs](http://ccdproc.readthedocs.org/en/latest/ccdproc/index.html)
-
+  Should we use it as a dependency in photutils?
+  E.g. `findobj.moments` is basically a copy of scikit-image code (see [here](https://github.com/larrybradley/findobj/blob/master/findobj/utils/moments.pyx#L6)) and many image analysis and measurement methods are available in scikit-image, e.g. [blob detection](https://github.com/vighneshbirodkar/scikit-image/blob/blob_example/doc/examples/plot_blob.py).
 * `montage-wrapper` : Tom Robitaille (@astrofrog)
   [webpage](http://www.astropy.org/montage-wrapper/)
   [docs](http://montage-wrapper.readthedocs.org/en/latest/)
