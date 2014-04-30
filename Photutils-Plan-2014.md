@@ -33,8 +33,7 @@ These are some of the points we should discuss / decide:
   [proposal](http://www.google-melange.com/gsoc/proposal/review/org/google/gsoc2014/bsipocz/5629499534213120), [blog](http://astrogsoc14.blogspot.co.uk/)
   "Astropy: Enhancing the photutils package functionality"
 * Axel Donath - GSoC 2013
-  [blog](http://adonath.github.io/)
-  TODO: link to GSOC proposal on Melange?
+  [blog](http://adonath.github.io/), [proposal](http://adonath.github.io/work-plan/)
 * Generalized WCS API [proposal](https://github.com/astropy/astropy-api/pull/10), [code](https://github.com/nden/code-experiments/tree/master/generalized_wcs_api) by Nadia Dencheva (@nden).
 
 # Relevant codes
