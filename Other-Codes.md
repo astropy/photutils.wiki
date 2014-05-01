@@ -31,7 +31,7 @@ Note that the Macports packages are currently outdated (https://trac.macports.or
 
 # IRAF
 
-TODO: Write me!
+[IRAF](http://iraf.noao.edu/) contains some methods that have been re-implemented the [DAOFIND](http://iraf.net/irafhelp.php?val=daofind&help=Help+Page) and [STARFIND](http://iraf.net/irafhelp.php?val=starfind&help=Help+Page) methods in [findobj](http://findobj.readthedocs.org/en/latest/findobj/findstars.html) by Larry Bradley and will soon land in `photutils`. If you want to run those codes (e.g. to generate reference results for photutils tests) you can use [PyRAF](http://www.stsci.edu/institute/software_hardware/pyraf) by installing [Ureka](http://ssb.stsci.edu/ureka/).
 
 # IDL
 
