@@ -13,7 +13,21 @@ The tools work with ascii config and FITS files and support [VOTable](http://www
 
 If you download the code from [SVN](http://www.astromatic.net/repositories) there are `tests` directories with test data ... maybe these can be re-used for photutils (I'm not sure if the license applies to the data files as well). They also made a large [reference dataset](http://www.astromatic.net/2011/03/31/release-of-the-efigi-reference-dataset) of Galaxy images that could be useful e.g. to benchmark what is possible with photutils.
 
-I haven't seen anyone trying to directly interface to the Astromatic codes from Python (would require re-factoring of the C code into libraries, I think), but several astronomers (see e.g. [here](https://github.com/jonathansick/MoAstro/blob/master/moastro/astromatic.py) or [here](http://www.iaa.es/~jmiguel/PANIC/PAPI/html/_modules/astromatic/swarp.html)) have written Python "wrappers" that call Astromatic tools via [subprocess](https://docs.python.org/library/subprocess.html) ... just like Tom's [montage-wrapper](http://www.astropy.org/montage-wrapper/) does for [Montage](http://montage.ipac.caltech.edu/). Probably this is not welcome in `photutils`, but there could be an `astromatic-wrapper` Astropy-affiliated package ... for `photutils` here I'm mainly mentioning the Astromatic tools because I want to use them to generate reference test datasets.
+I haven't seen anyone trying to directly interface to the Astromatic codes from Python (would require re-factoring of the C code into libraries, I think), but several astronomers (see e.g. [here](https://github.com/jonathansick/MoAstro/blob/master/moastro/astromatic.py) and [here](http://moastro.jonathansick.ca/moastro/api/astromatic.html) or [here](http://www.iaa.es/~jmiguel/PANIC/PAPI/html/_modules/astromatic/swarp.html)) have written Python "wrappers" that call Astromatic tools via [subprocess](https://docs.python.org/library/subprocess.html) ... just like Tom's [montage-wrapper](http://www.astropy.org/montage-wrapper/) does for [Montage](http://montage.ipac.caltech.edu/). Probably this is not welcome in `photutils`, but there could be an `astromatic-wrapper` Astropy-affiliated package ... for `photutils` here I'm mainly mentioning the Astromatic tools because I want to use them to generate reference test datasets.
+
+To install the software on Mac use [Macports](http://www.macports.org/):
+```
+sudo port install eye missfits scamp sextractor skymaker stiff stuff swarp weightwatcher
+```
+or for the development version (which includes the test data)
+```
+svn checkout https://astromatic.iap.fr/pubsvn/software/sextractor/trunk sextractor
+cd sextractor
+./configure --with-fftw-libdir=/opt/local/lib --with-fftw-incdir=/opt/local/include --with-atlas-libdir=/opt/local/lib --with-atlas-incdir=/opt/local/include
+make
+make check
+```
+Note that the Macports packages are currently outdated (https://trac.macports.org/ticket/43536), PSFEx is not available (https://trac.macports.org/ticket/43537) and SCAMP doesn't work (https://trac.macports.org/ticket/34746).
 
 # IRAF
 
