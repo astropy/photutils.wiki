@@ -76,3 +76,6 @@ The following codes contain related functionality, but are not directly relevant
 
   A re-implementation of SExtractor background estimation and detection.
   [GPL3 license](https://github.com/kbarbary/sep#license), so can't be used by Astropy / photutils.
+
+* Adam Ginsburg is implementing some [FITS_tools](https://github.com/keflavich/FITS_tools) and [image_registration](https://github.com/keflavich/image_registration) methods.
+* There's some image handling functions in [gammapy.image](https://gammapy.readthedocs.org/en/latest/image/index.html) that should either go into Astropy or Photutils ... e.g. [block_reduce_hdu](https://gammapy.readthedocs.org/en/latest/api/gammapy.image.block_reduce_hdu.html).
