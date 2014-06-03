@@ -134,7 +134,7 @@ Real time:     6.7122 s
 ***
 
 ### Benchmarks after the API change and some bugfixes (still terrible results):
-Committed to the PR, 
+After commit c013ceca1de9ece4cb1cc8ef3a458ce16fe52124 in PR #68. 
 
 ```
 ===============================================================================
@@ -260,7 +260,7 @@ circ
 ```
 
 #### Now, I managed to make the code even slower with changing the place of the loops:
-Obviously this won't be committed, there are a few stashed copies, to know what to avoid...
+Obviously this won't be committed, there are a few stashed copies only to know what to avoid...
 
 ```
 ===============================================================================
