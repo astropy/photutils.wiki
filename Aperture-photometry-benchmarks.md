@@ -1,5 +1,37 @@
 ## Benchmarks before and after adding positions as Aperture class member
 
+Benchmarks were run for all four aperture types, ``CircularAperture``, ``CircularAnnulus``, ``EllipticalAperture``, ``EllipticalAnnulus``. Four runs were done in this comparison, for each branch. It was run on my laptop, thus only good for guidance. Here are the summary tables for the total running times:
+
+##### Before:
+
+|  Benchmark name                     | 1st run    |   2nd run  |  3rd run   | 4th run    |
+--------------------------------------|------------|------------|------------|------------|
+|"Small data, single small aperture"  |  11.6258 s |  10.9604 s |  10.6340 s |  10.6611 s |  
+|"Big data, single small aperture"    |  11.3822 s |  10.8941 s |  10.6920 s |  10.5515 s |  
+|"Big data, single big aperture"      |   4.5762 s |   3.9235 s |   4.1338 s |   4.1499 s |  
+|"Small data, multiple small apertures"|  9.4818 s |   9.6106 s |   9.4838 s |  10.5441 s |  
+|"Big data, multiple small apertures" |   9.8553 s |   9.7617 s |  10.1435 s |  10.3433 s |  
+|"Big data, multiple big apertures"   |  39.5159 s |  39.6284 s |  39.8242 s |  40.5670 s |  
+|"Big data, multiple small apertures, multiple per object" |  6.3052 s |  6.2985 s |  6.2413 s |  6.2955 s |
+  
+
+##### After:
+
+|  Benchmark name                     | 1st run    |   2nd run  |  3rd run   | 4th run    |
+--------------------------------------|------------|------------|------------|------------|
+|"Small data, single small aperture"  |   9.9452 s |  10.3705 s |  10.3011 s |  10.2522 s |  
+|"Big data, single small aperture"    |  11.0741 s |  10.3229 s |   9.7764 s |  10.0596 s |  
+|"Big data, single big aperture"      |   4.4999 s |   4.0357 s |   3.9608 s |   3.9521 s |  
+|"Small data, multiple small apertures"|  9.1032 s |   8.8498 s |   8.7276 s |   8.8531 s |  
+|"Big data, multiple small apertures" |   9.0083 s |   9.1873 s |   8.7937 s |   9.2207 s |  
+|"Big data, multiple big apertures"   |  39.1573 s |  41.8475 s |  41.5056 s |  38.7509 s |  
+|"Big data, multiple small apertures, multiple per object" |  7.1534 s |  7.0785 s |  7.7893 s |  7.3863 s |  
+
+
+***
+
+
+
 ### Benchmarks before changing the API (latest commit is ce841006268bd0d95ec696cfbec9c3c95d05a5c8):
 This is the reference, the new aperture photometry should provide at least this speed...
 
