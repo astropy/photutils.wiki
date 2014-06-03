@@ -1,4 +1,7 @@
-Benchmarks before changing the API (latest commit is ce841006268bd0d95ec696cfbec9c3c95d05a5c8):
+## Benchmarks before and after adding positions as Aperture class member
+
+### Benchmarks before changing the API (latest commit is ce841006268bd0d95ec696cfbec9c3c95d05a5c8):
+This is the reference, the new aperture photometry should provide at least this speed...
 
 ```
 ===============================================================================
@@ -128,7 +131,10 @@ circ
 Real time:     6.7122 s
 ```
 
-Benchmarks after the API change and some bugfixes (still terrible results):
+***
+
+### Benchmarks after the API change and some bugfixes (still terrible results):
+Committed to the PR, 
 
 ```
 ===============================================================================
@@ -250,5 +256,85 @@ subpixels =
 -------------------------------------------------------------------------------
 circ 
 109862.28395
+...
+```
+
+#### Now, I managed to make the code even slower with changing the place of the loops:
+Obviously this won't be committed, there are a few stashed copies, to know what to avoid...
+
+```
+===============================================================================
+Small data, single small aperture   (milliseconds)
+subpixels =
+    1      
+    5      
+    10     
+  exact    
+
+-------------------------------------------------------------------------------
+circ 
+   1.08160 
+   0.93383 
+   0.92625 
+   0.91250 
+
+-------------------------------------------------------------------------------
+Real time:     3.8544 s
+
+===============================================================================
+Big data, single small aperture   (milliseconds)
+subpixels =
+    1      
+    5      
+    10     
+  exact    
+
+-------------------------------------------------------------------------------
+circ 
+   0.95975 
+   0.91790 
+   0.91985 
+   0.91352 
+
+-------------------------------------------------------------------------------
+Real time:     3.7113 s
+
+===============================================================================
+Big data, single big aperture   (milliseconds)
+subpixels =
+    1      
+    5      
+    10     
+  exact    
+
+-------------------------------------------------------------------------------
+circ 
+1891.39588 
+1875.79451 
+1456.97291 
+1517.30680 
+
+-------------------------------------------------------------------------------
+Real time:    67.4154 s
+
+===============================================================================
+Small data, multiple small apertures   (milliseconds)
+subpixels =
+    1      
+    5      
+    10     
+  exact    
+
+-------------------------------------------------------------------------------
+circ 
+12679.45695 
+13038.23519 
+14621.58203 
+12994.71903 
+
+-------------------------------------------------------------------------------
+Real time:    53.3345 s
+
+===============================================================================
 ...
 ```
