@@ -1,3 +1,18 @@
+## Benchmark after adding do_photometry method to the Apertures
+
+Benchmarks were run for all four aperture types as before, on my laptop. The new numbers are:
+
+|  Benchmark name                     | 1st run    |   2nd run  |  3rd run   | 4th run    |
+--------------------------------------|------------|------------|------------|------------|
+|"Small data, single small aperture"  | 10.2264 s  | 11.7900 s  | 10.1574 s  | 10.1583 s  |
+|"Big data, single small aperture"    | 10.6584 s  | 10.6441 s  | 10.3408 s  | 10.2445 s  | 
+|"Big data, single big aperture"      |  2.8011 s  |  2.7938 s  |  2.7646 s  |  2.6979 s  | 
+|"Small data, multiple small apertures"| 7.6734 s  |  6.6951 s  |  6.8791 s  |  6.5290 s  | 
+|"Big data, multiple small apertures" |  8.5731 s  |  6.6724 s  |  6.8320 s  |  6.5712 s  | 
+|"Big data, multiple big apertures"   | 30.3976 s  | 27.2106 s  | 27.2461 s  | 26.6245 s  |
+|"Big data, multiple small apertures, multiple per object" |  6.4451 s |  5.4585 s  | 5.4405 s |  5.4374 s |
+
+
 ## Benchmarks before and after adding positions as Aperture class member
 
 Benchmarks were run for all four aperture types, ``CircularAperture``, ``CircularAnnulus``, ``EllipticalAperture``, ``EllipticalAnnulus``. Four runs were done in this comparison, for each branch. It was run on my laptop, thus only good for guidance. Here are the summary tables for the total running times:
